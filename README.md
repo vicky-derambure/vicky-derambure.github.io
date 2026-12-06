@@ -46,6 +46,12 @@ Portfolio-alternance/
 │   ├── images/             # Captures des projets, icônes et visuels
 │   └── js/
 │       └── script.js       # Script principal
+├── projets/                # Dossier des pages individuelles de projets
+│   ├── gestion-quotidien.html  # Présentation de mon projet d'application de gestion du quotidien
+│   ├── portfolio.html      # Présentation de mon projet portfolio
+│   ├── share.html          # Présentation de mon projet scolaire Share
+│   ├── simulateur-loup.html  # Présentation de mon projet de céation d'un jeu de simulation de vie d'un loup
+│   └── site-musique.html   # Présentation de mon bénévolat auprès d'un groupe de musique pour la création d'un site vitrine
 ├── index.html            # Page d'accueil
 ├── about.html              # Présentation et parcours
 ├── competences.html        # Compétences techniques
