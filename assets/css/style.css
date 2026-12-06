@@ -115,7 +115,7 @@ aside {
     width: var(--sidebar-width);
     min-height: 100vh;
     position: sticky;
-    top: 0;
+    top: 60px;
     height: 100vh;
     flex-shrink: 0;
     display: flex;
@@ -989,6 +989,17 @@ main {
     font-size: 0.82rem;
     color: var(--text-light);
     font-weight: 500;
+}
+
+.apercu-projet-grand:has(img) {
+    padding: 0;            /* Supprime l'espace interne prévu pour les icônes */
+    overflow: hidden;      /* Empêche les coins de l'image de dépasser du border-radius */
+}
+
+.apercu-projet-grand img {
+    width: 100%;
+    height: auto;          /* La hauteur s'adapte automatiquement au ratio 16:9 */
+    display: block;
 }
 
 .apercu-projet small {

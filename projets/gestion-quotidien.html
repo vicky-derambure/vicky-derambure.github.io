@@ -157,82 +157,42 @@
                             <p class="visionneuse-sous-titre">Navigue entre les captures légendées et le schéma de base de données.</p>
                         </div>
 
+
                         <div class="barre-filtres" role="tablist" aria-label="Aperçus et schéma du projet">
                             <button type="button" class="btn-filtre active" role="tab" aria-selected="true" data-visual-tab="visuel-1">Tableau de bord</button>
-                            <button type="button" class="btn-filtre" role="tab" aria-selected="false" data-visual-tab="visuel-2">Module Budget</button>
-                            <button type="button" class="btn-filtre" role="tab" aria-selected="false" data-visual-tab="visuel-3">Suivi Humeur</button>
-                            <button type="button" class="btn-filtre" role="tab" aria-selected="false" data-visual-tab="schema">Schéma BDD (MLD)</button>
+                            <button type="button" class="btn-filtre" role="tab" aria-selected="false" data-visual-tab="visuel-2">Module budget</button>
+                            <button type="button" class="btn-filtre" role="tab" aria-selected="false" data-visual-tab="visuel-3">Module suivi d'humeur</button>
                         </div>
                     </div>
 
                     <div class="panel">
-                        <!-- Astuce : remplace chaque bloc .apercu-projet par <img src="../assets/images/..." alt="..."> dès que tu ajoutes tes captures -->
                         <figure class="visuel-figure" data-visual-panel="visuel-1">
                             <div class="apercu-projet apercu-projet-grand">
-                                <i class="bi bi-calendar2-check"></i>
-                                <span>Vue Tableau de bord &amp; Calendrier</span>
-                                <span class="tag-visuel">Capture écran #1 — Emplacement prêt pour visuel</span>
+                                <img src="../assets/images/visuel_DashboardDesktop.webp" alt="Maquette du dashboard générée par IA">
                             </div>
+                            
                             <figcaption class="visuel-legende">
-                                Vue d'ensemble affichant les événements du jour, les tâches prioritaires à cocher directement et un accès rapide à la saisie d'humeur quotidienne.
+                                Maquette générée par IA montrant la page d'accueil de l'application avec les événements du jour, les tâches prioritaires à cocher directement et un accès rapide à la saisie d'humeur quotidienne.
                             </figcaption>
                         </figure>
 
                         <figure class="visuel-figure cache" data-visual-panel="visuel-2">
                             <div class="apercu-projet apercu-projet-grand">
-                                <i class="bi bi-wallet2"></i>
-                                <span>Module Suivi Budget &amp; Dépenses</span>
-                                <span class="tag-visuel">Capture écran #2 — Emplacement prêt pour visuel</span>
+                                <img src="../assets/images/visuel_budgetDesktop.webp" alt="Maquette du module de suivi budgétaire générée par IA">
                             </div>
                             <figcaption class="visuel-legende">
-                                Enregistrement des entrées et dépenses par catégorie avec calcul automatique du solde mensuel disponible.
+                                Maquette générée par IA montrant le module de suivi budgétaire avec l'enregistrement des entrées et dépenses par catégorie et le calcul automatique du solde mensuel disponible.
                             </figcaption>
                         </figure>
 
                         <figure class="visuel-figure cache" data-visual-panel="visuel-3">
                             <div class="apercu-projet apercu-projet-grand">
-                                <i class="bi bi-emoji-smile"></i>
-                                <span>Historique Humeur &amp; Habitudes</span>
-                                <span class="tag-visuel">GIF / Courte vidéo — Emplacement prêt pour démo</span>
+                                <img src="../assets/images/visuel_humeurDesktop.webp" alt="Maquette du module de suivi d'humeur quotidienne générée par IA">
                             </div>
                             <figcaption class="visuel-legende">
-                                Démonstration de l'enregistrement d'une note d'humeur en deux clics et du filtrage de l'historique par semaine ou par mois.
+                                Maquette générée par IA montrant la page du module de suivi d'humeur quotidienne et l'affichage de l'historique par semaine ou par mois.
                             </figcaption>
                         </figure>
-
-                        <div class="schema-conteneur cache" data-visual-panel="schema">
-                            <p class="schema-titre"><i class="bi bi-diagram-3"></i> Modèle relationnel simplifié (MLD — PostgreSQL)</p>
-                            <div class="schema-mld">
-                                <div class="schema-bloc schema-bloc-violet">
-                                    <p class="schema-bloc-titre">FOYER</p>
-                                    <p>id_foyer (PK)<br>nom_foyer</p>
-                                </div>
-                                <div class="schema-fleche">1,N ──▶</div>
-                                <div class="schema-bloc schema-bloc-violet">
-                                    <p class="schema-bloc-titre">UTILISATEUR</p>
-                                    <p>id_user (PK)<br>nom, email<br>mot_de_passe_hash<br>#id_foyer</p>
-                                </div>
-                                <div class="schema-fleche">1,N ──▶</div>
-                                <div class="schema-grille-2">
-                                    <div class="schema-bloc schema-bloc-cyan">
-                                        <p class="schema-bloc-titre">TACHE</p>
-                                        <p>id_tache, titre, priorite, statut, visibilite, #id_user</p>
-                                    </div>
-                                    <div class="schema-bloc schema-bloc-cyan">
-                                        <p class="schema-bloc-titre">EVENEMENT</p>
-                                        <p>id_evt, titre, date_debut, lieu, visibilite, #id_user</p>
-                                    </div>
-                                    <div class="schema-bloc schema-bloc-cyan">
-                                        <p class="schema-bloc-titre">OPERATION_BUDGET</p>
-                                        <p>id_op, montant, type, categorie, visibilite, #id_user</p>
-                                    </div>
-                                    <div class="schema-bloc schema-bloc-cyan">
-                                        <p class="schema-bloc-titre">SUIVI_QUOTIDIEN</p>
-                                        <p>id_suivi, humeur, stress, sommeil, date, #id_user</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
                     </div>
                 </section>
 
@@ -289,6 +249,7 @@
                         </div>
                     </div>
 
+                    <!--
                     <div class="panel accord-item">
                         <button type="button" class="accord-bouton" aria-expanded="false">
                             <span class="accord-titre-groupe">
@@ -319,7 +280,7 @@ export class TachesController {
 }</code></pre>
                         </div>
                     </div>
-                </section>
+                </section> -->
 
                 <!-- 5. FONCTIONNALITÉS PRINCIPALES ET DÉFIS RENCONTRÉS -->
                 <section id="defis" class="fiche-section">
