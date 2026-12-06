@@ -162,43 +162,26 @@
                         <div class="barre-filtres" role="tablist" aria-label="Aperçus et architecture Symfony">
                             <button type="button" class="btn-filtre active" role="tab" aria-selected="true" data-visual-tab="visuel-1">Espace Projets</button>
                             <button type="button" class="btn-filtre" role="tab" aria-selected="false" data-visual-tab="visuel-2">Authentification</button>
-                            <button type="button" class="btn-filtre" role="tab" aria-selected="false" data-visual-tab="visuel-3">Base SQL</button>
                             <button type="button" class="btn-filtre" role="tab" aria-selected="false" data-visual-tab="schema">Architecture MVC</button>
                         </div>
                     </div>
 
                     <div class="panel">
-                        <!-- Astuce : remplace chaque bloc .apercu-projet par <img src="../assets/images/..." alt="..."> dès que tu ajoutes tes captures -->
                         <figure class="visuel-figure" data-visual-panel="visuel-1">
                             <div class="apercu-projet apercu-projet-grand">
-                                <i class="bi bi-folder2-open"></i>
-                                <span>Liste des projets &amp; fichiers partagés</span>
-                                <span class="tag-visuel">Capture écran #1 — Emplacement prêt pour visuel</span>
+                                <img src="../assets/images/visuel_shareDepot.png" alt="Capture écran de l'espace dépot de documents" class="apercu-image">
                             </div>
                             <figcaption class="visuel-legende">
-                                Affichage des espaces collaboratifs avec les documents déposés et les boutons de téléchargement.
+                                Affichage de l'espace dépot de documents.
                             </figcaption>
                         </figure>
 
                         <figure class="visuel-figure cache" data-visual-panel="visuel-2">
                             <div class="apercu-projet apercu-projet-grand">
-                                <i class="bi bi-shield-lock"></i>
-                                <span>Connexion &amp; Contrôle d'accès</span>
-                                <span class="tag-visuel">Capture écran #2 — Emplacement prêt pour visuel</span>
+                                <img src="../assets/images/visuel_InscriptionConnexionShare.webp" alt="Capture écran rétrécie de la page d'inscription et de connexion" class="apercu-image">
                             </div>
                             <figcaption class="visuel-legende">
-                                Pages d'inscription et de connexion gérées via Symfony Security afin de protéger l'accès aux ressources.
-                            </figcaption>
-                        </figure>
-
-                        <figure class="visuel-figure cache" data-visual-panel="visuel-3">
-                            <div class="apercu-projet apercu-projet-grand">
-                                <i class="bi bi-database"></i>
-                                <span>Tables relationnelles sous phpMyAdmin</span>
-                                <span class="tag-visuel">Capture technique — Emplacement prêt pour visuel</span>
-                            </div>
-                            <figcaption class="visuel-legende">
-                                Structure relationnelle générée par les migrations Doctrine (liens entre utilisateurs, projets et fichiers).
+                                Capture d'écran rétrécie des pages d'inscription et de connexion gérées via Symfony Security afin de protéger l'accès aux ressources.
                             </figcaption>
                         </figure>
 
@@ -269,19 +252,33 @@
                     <div class="panel accord-item">
                         <button type="button" class="accord-bouton" aria-expanded="false">
                             <span class="accord-titre-groupe">
-                                <span class="accord-titre"><i class="bi bi-code-slash"></i> Extrait de code commenté — Route </span>
+                                <span class="accord-titre"><i class="bi bi-code-slash"></i> Extrait de code commenté — Route menant à la page contact et contenant la validation du formulaire de contact </span>
                                 <span class="badge badge-cyan">Optionnel · Cliquer pour afficher</span>
                             </span>
                             <span class="exp-chevron" aria-hidden="true"><i class="bi bi-chevron-down"></i></span>
                         </button>
                         <div class="accord-contenu">
-                            <pre class="bloc-code"><code>// Nettoyage du nom d'origine et ajout d'un identifiant unique
-$nomOriginal = pathinfo($fichier-&gt;getClientOriginalName(), PATHINFO_FILENAME);
-$nomSecurise = $slugger-&gt;slug($nomOriginal);
-$nouveauNom = $nomSecurise . '-' . uniqid() . '.' . $fichier-&gt;guessExtension();
+                            <pre class="bloc-code"><code>#[Route('/contact', name: 'app_contact')]
+public function contact(Request $request, EntityManagerInterface $em): Response
+{
+    $contact = new Contact();
+    $form = $this->createForm(ContactType::class, $contact);
 
-$fichier-&gt;move($this-&gt;getParameter('dossier_uploads'), $nouveauNom);
-$document-&gt;setChemin($nouveauNom);</code></pre>
+    if ($request -> isMethod('POST')) { 
+        $form -> handleRequest($request);
+        if ($form -> isSubmitted() && $form -> isValid()){ // Vérifie que le formulaire a bien été soumis et que toutes les règles de validation sont respectées
+            $contact->setDateEnvoie(new \DateTimeImmutable()); // Renseigne automatiquement la date et l'heure actuelles (immuables) de l'envoi
+            $em -> persist($contact);
+            $em -> flush();
+            $this -> addFlash('notice', 'Message envoyé');
+            return $this -> redirectToRoute('app_contact'); // Redirige vers la même route pour éviter le renvoi du formulaire en cas d'actualisation
+        }
+    }
+    // Affiche la vue Twig en lui transmettant la représentation visuelle du formulaire
+    return $this->render('base/contact.html.twig', [ 
+        'form' => $form->createView(),
+    ]);
+}</code></pre>
                         </div>
                     </div>
                 </section>
