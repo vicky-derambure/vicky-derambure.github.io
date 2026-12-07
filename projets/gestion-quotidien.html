@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8">
         <title>Portfolio - Vicky Derambure | Application de gestion du quotidien</title>
-        <meta name="description" content="Fiche détaillée du projet Application de gestion de vie et du quotidien (Electron, React, TypeScript, NestJS, PostgreSQL, Docker).">
+        <meta name="description" content="Fiche détaillée du projet Application de gestion de vie et du quotidien (Tauri, React, TypeScript, Tailwind CSS, C# ASP.NET Core, PostgreSQL, Docker).">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="../assets/css/style.css">
         <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -84,7 +84,7 @@
                     </div>
 
                     <p class="fiche-pitch">
-                        Centraliser calendrier, tâches, suivi budgétaire, événements et humeur quotidienne dans une application desktop Electron / React / TypeScript (API NestJS) connectée à PostgreSQL.
+                        Centraliser calendrier, tâches, suivi budgétaire, événements et humeur quotidienne dans une application desktop Tauri / React / TypeScript (API C# ASP.NET Core) connectée à PostgreSQL.
                     </p>
 
                     <div class="groupe-boutons">
@@ -120,9 +120,9 @@
                     <div class="fiche-slam">
                         <span class="fiche-slam-label">Compétences BTS SIO SLAM :</span>
                         <span class="tag-slam">Modélisation Merise (MCD/MLD)</span>
-                        <span class="tag-slam">API REST (NestJS / TypeScript)</span>
-                        <span class="tag-slam">ORM Prisma &amp; PostgreSQL</span>
-                        <span class="tag-slam">Application Desktop (Electron / React)</span>
+                        <span class="tag-slam">API REST (C# / ASP.NET Core)</span>
+                        <span class="tag-slam">Entity Framework Core &amp; PostgreSQL</span>
+                        <span class="tag-slam">Application Desktop (Tauri / React / Tailwind)</span>
                         <span class="tag-slam">Conteneurisation Docker</span>
                     </div>
                 </header>
@@ -142,8 +142,8 @@
                             <ul class="liste-role">
                                 <li><i class="bi bi-chevron-right"></i><span>Recueil du besoin et maquettage des interfaces (tableau de bord, calendrier, humeur).</span></li>
                                 <li><i class="bi bi-chevron-right"></i><span>Modélisation complète de la base relationnelle PostgreSQL (MCD / MLD sous Merise).</span></li>
-                                <li><i class="bi bi-chevron-right"></i><span>Développement back-end en TypeScript / NestJS (API REST, authentification JWT et requêtes sécurisées via Prisma).</span></li>
-                                <li><i class="bi bi-chevron-right"></i><span>Intégration front-end responsive et interactions asynchrones en TypeScript / React (Electron).</span></li>
+                                <li><i class="bi bi-chevron-right"></i><span>Développement back-end en C# / ASP.NET Core (API REST, authentification JWT et requêtes sécurisées via Entity Framework Core).</span></li>
+                                <li><i class="bi bi-chevron-right"></i><span>Intégration front-end responsive (Tailwind CSS) et interactions asynchrones en TypeScript / React (Tauri).</span></li>
                             </ul>
                         </div>
                     </div>
@@ -206,17 +206,16 @@
                             <ul class="liste-pilules">
                                 <li class="pilule">TypeScript</li>
                                 <li class="pilule">React</li>
-                                <li class="pilule">Vite</li>
                                 <li class="pilule">Tailwind CSS</li>
-                                <li class="pilule">Electron</li>
+                                <li class="pilule">Vite</li>
+                                <li class="pilule">Tauri</li>
                             </ul>
                         </div>
                         <div class="stack-ligne">
                             <span class="stack-domaine">Backend &amp; BDD</span>
                             <ul class="liste-pilules">
-                                <li class="pilule">Node.js</li>
-                                <li class="pilule">NestJS</li>
-                                <li class="pilule">Prisma ORM</li>
+                                <li class="pilule">C# / ASP.NET Core</li>
+                                <li class="pilule">Entity Framework Core</li>
                                 <li class="pilule">PostgreSQL</li>
                                 <li class="pilule">SQL / Merise</li>
                             </ul>
@@ -236,12 +235,12 @@
 
                     <div class="grille-choix">
                         <div class="choix-item">
-                            <p class="choix-titre">Full TypeScript (Electron + React + NestJS)</p>
-                            <p>Un seul langage typé de bout en bout, permettant de réutiliser quasiment 100 % des composants React entre le client Desktop (.exe) et la future version Web.</p>
+                            <p class="choix-titre">Tauri + React/TypeScript &amp; API C# (.NET)</p>
+                            <p>Un binaire Desktop léger (WebView2) réutilisant les composants React et Tailwind CSS pour la future version Web, couplé à un back-end C# fortement typé et orienté entreprise.</p>
                         </div>
                         <div class="choix-item">
-                            <p class="choix-titre">PostgreSQL + Prisma plutôt que NoSQL</p>
-                            <p>Données fortement structurées (foyer, comptes, tâches, budget et droits de visibilité) nécessitant une intégrité référentielle stricte et des migrations typées.</p>
+                            <p class="choix-titre">PostgreSQL + Entity Framework Core plutôt que NoSQL</p>
+                            <p>Données fortement structurées (foyer, comptes, tâches, budget et droits de visibilité) nécessitant une intégrité référentielle stricte et des migrations Code First.</p>
                         </div>
                         <div class="choix-item">
                             <p class="choix-titre">API REST sous Docker plutôt qu'accès SQL direct</p>
@@ -253,34 +252,17 @@
                     <div class="panel accord-item">
                         <button type="button" class="accord-bouton" aria-expanded="false">
                             <span class="accord-titre-groupe">
-                                <span class="accord-titre"><i class="bi bi-code-slash"></i> Extrait de code commenté — Contrôleur NestJS sécurisé (JWT) &amp; Prisma</span>
+                                <span class="accord-titre"><i class="bi bi-code-slash"></i> Extrait de code commenté — Contrôleur ASP.NET Core sécurisé (JWT) &amp; EF Core</span>
                                 <span class="badge badge-cyan">Optionnel · Cliquer pour afficher</span>
                             </span>
                             <span class="exp-chevron" aria-hidden="true"><i class="bi bi-chevron-down"></i></span>
                         </button>
                         <div class="accord-contenu">
-                            <pre class="bloc-code"><code>@Controller('taches')
-@UseGuards(JwtAuthGuard)
-export class TachesController {
-  constructor(private readonly prisma: PrismaService) {}
-
-  @Post()
-  async ajouterTache(@Body() dto: CreateTacheDto, @Req() req: AuthRequest) {
-    // Création sécurisée via Prisma (requêtes paramétrées) et liaison au compte connecté
-    return this.prisma.tache.create({
-      data: {
-        titre: dto.titre.trim(),
-        priorite: dto.priorite ?? 'NORMALE',
-        statut: 'A_FAIRE',
-        visibilite: dto.visibilite ?? 'HOUSEHOLD',
-        ownerId: req.user.id,
-      },
-    });
-  }
-}</code></pre>
+                            <pre class="bloc-code"><code>...</code></pre>
                         </div>
                     </div>
-                </section> -->
+                    -->
+                </section>
 
                 <!-- 5. FONCTIONNALITÉS PRINCIPALES ET DÉFIS RENCONTRÉS -->
                 <section id="defis" class="fiche-section">
@@ -294,7 +276,7 @@ export class TachesController {
                                 </li>
                                 <li class="fonct-item">
                                     <i class="bi bi-arrow-repeat icone-encours"></i>
-                                    <span>Authentification persistante par JWT (Access &amp; Refresh Token chiffré via Electron <code>safeStorage</code>).</span>
+                                    <span>Authentification persistante par JWT (Access &amp; Refresh Token stocké dans le Gestionnaire d'identifiants Windows via Tauri).</span>
                                 </li>
                                 <li class="fonct-item">
                                     <i class="bi bi-arrow-repeat icone-encours"></i>
@@ -321,7 +303,7 @@ export class TachesController {
                                     </button>
                                     <div class="accord-contenu">
                                         <p class="texte-solution">
-                                            <strong>Solution :</strong> Mise en place d'un couple Access Token court et Refresh Token avec rotation côté NestJS, stocké chiffré via <code>safeStorage</code> (Windows DPAPI) dans Electron et via cookie <code>HttpOnly</code> sur la future version Web.
+                                            <strong>Solution :</strong> Mise en place d'un couple Access Token court et Refresh Token avec rotation côté ASP.NET Core, stocké de manière sécurisée dans le Gestionnaire d'identifiants Windows via Tauri et via cookie <code>HttpOnly</code> sur la future version Web.
                                         </p>
                                     </div>
                                 </div>
@@ -333,7 +315,7 @@ export class TachesController {
                                     </button>
                                     <div class="accord-contenu">
                                         <p class="texte-solution">
-                                            <strong>Solution :</strong> Rattachement des comptes à une table <code>FOYER</code>, ajout d'un champ <code>visibilite</code> (<code>PRIVATE</code> / <code>HOUSEHOLD</code>) sur les ressources et filtrage systématique côté API via des Guards NestJS.
+                                            <strong>Solution :</strong> Rattachement des comptes à une table <code>FOYER</code>, ajout d'un champ <code>visibilite</code> (<code>PRIVATE</code> / <code>HOUSEHOLD</code>) sur les ressources et filtrage systématique côté API ASP.NET Core (attributs d'autorisation et services métier).
                                         </p>
                                     </div>
                                 </div>
@@ -356,8 +338,8 @@ export class TachesController {
                             <p class="resultat-label">architecture découplée &amp; conteneurisée</p>
                         </div>
                         <div class="resultat-item">
-                            <p class="resultat-valeur">Full TypeScript</p>
-                            <p class="resultat-label">interface React partagée Desktop &amp; Web</p>
+                            <p class="resultat-valeur">Tauri + .NET</p>
+                            <p class="resultat-label">interface React/Tailwind partagée &amp; API C#</p>
                         </div>
                     </div>
                     <div></div> <!--espacement entre les blocs -->
@@ -366,15 +348,15 @@ export class TachesController {
                         <div class="bloc-colonne-simple">
                             <h3>État actuel &amp; impact</h3>
                             <p class="texte-section">
-                                Architecture technique, modélisation Merise et découpage du MVP validés ; développement en cours sur la base Electron / React / NestJS conteneurisée sous Docker. Ce projet me sert de fil rouge pour mettre en pratique concrètement les notions étudiées en BTS SIO SLAM (Merise, architecture client-serveur, sécurité OWASP, déploiement).
+                                Architecture technique, modélisation Merise et découpage du MVP validés ; développement en cours sur la base Tauri / React / ASP.NET Core conteneurisée sous Docker. Ce projet me sert de fil rouge pour mettre en pratique concrètement les notions étudiées en BTS SIO SLAM (Merise, architecture client-serveur, sécurité OWASP, déploiement).
                             </p>
                         </div>
                         <div class="bloc-colonne-simple">
                             <h3>Recul &amp; pistes d'amélioration</h3>
                             <ul class="liste-atouts">
                                 <li><i class="bi bi-check2-circle"></i><span>Concevoir le MLD en amont (incluant foyer et visibilité) évite les refontes lourdes en cours de développement.</span></li>
-                                <li><i class="bi bi-check2-circle"></i><span>Découpler le client Desktop et la base PostgreSQL via une API NestJS prépare directement la version Web.</span></li>
-                                <li><i class="bi bi-check2-circle"></i><span>Pistes v2/v3 : synchronisation Google Agenda (OAuth 2.0), tests automatisés (Jest) et pipeline CI/CD (GitHub Actions).</span></li>
+                                <li><i class="bi bi-check2-circle"></i><span>Découpler le client Desktop et la base PostgreSQL via une API C# / ASP.NET Core prépare directement la version Web.</span></li>
+                                <li><i class="bi bi-check2-circle"></i><span>Pistes v2/v3 : synchronisation Google Agenda (OAuth 2.0), tests automatisés (xUnit / Vitest) et pipeline CI/CD (GitHub Actions).</span></li>
                             </ul>
                         </div>
                     </div>
@@ -392,7 +374,7 @@ export class TachesController {
                                 Le dépôt GitLab reste privé pour le moment (projet personnel en structuration contenant des configurations locales).
                             </p>
                             <ul class="liste-preuves">
-                                <li><i class="bi bi-check-lg"></i><span>Schéma relationnel MLD et extrait de contrôleur NestJS / Prisma commenté consultables sur cette page.</span></li>
+                                <li><i class="bi bi-check-lg"></i><span>Schéma relationnel MLD et extrait de contrôleur C# / Entity Framework Core commenté consultables sur cette page.</span></li>
                                 <li><i class="bi bi-check-lg"></i><span>Captures d'écran et démonstration en direct possibles lors d'un entretien.</span></li>
                             </ul>
                         </div>
